@@ -105,7 +105,11 @@
     article.append(sourceSpacer);
     grid.append(article);
   });
-  $('#story-setting').textContent = data.setting.toUpperCase();
+  const settingLabel = $('#story-setting');
+  if (data.id === 'draconia') {
+    settingLabel.nextElementSibling.remove();
+    settingLabel.remove();
+  } else settingLabel.textContent = data.setting.toUpperCase();
   $('#collection-count').textContent = anthology ? `${data.chapters.length} SHORT COMICS` : `${data.chapters.length} ${novelOnly.length ? 'COMIC ' : ''}${data.chapters.length === 1 ? 'CHAPTER' : 'CHAPTERS'}`;
   $('#publication-note').textContent = data.publicationNote || (data.complete ? `The complete comic · ${data.totalPages} pages.` : `Available through Chapter ${data.throughChapter}. More chapters will be added by the artist.`);
   $('#story-credit').textContent = anthology ? data.credits : `Read the original story by ${data.author.name}.`;
