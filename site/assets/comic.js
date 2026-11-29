@@ -99,10 +99,6 @@
     const meta = document.createElement('p'); meta.className = 'chapter-meta'; meta.textContent = `${entryLabel.toUpperCase()} ${chapter.number} / ${chapter.pageCount} PAGES`;
     const heading = document.createElement('h3'); heading.textContent = data.id === 'year-4' ? `Chapter ${chapter.number}` : chapter.title;
     link.append(imageWrap, meta, heading); article.append(link);
-    // Preserve the former link's line box so chapter row spacing stays unchanged.
-    const sourceSpacer = document.createElement('span'); sourceSpacer.className = 'chapter-story';
-    sourceSpacer.textContent = '\u00a0'; sourceSpacer.style.visibility = 'hidden'; sourceSpacer.setAttribute('aria-hidden', 'true');
-    article.append(sourceSpacer);
     grid.append(article);
   });
   const settingLabel = $('#story-setting');

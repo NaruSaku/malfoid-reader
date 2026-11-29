@@ -162,6 +162,6 @@ Draconia Chapter 7, The Ferret, includes its approved cover, story pages 1–60 
 
 Flirt Chapter 21 includes the current independent cover and complete 26-page English sequence, including the latest page 12 revision. All 27 reading images match the current production SHA records. Publication is authorized by the artist’s November 28 request; local production review records and source PNGs remain unchanged. Original artwork X links remain pending.
 
-Chapter cards in all collections omit their former original-chapter/source links. A noninteractive, visually hidden spacer preserves the previous card heights and row spacing.
+Chapter cards in all collections omit their former original-chapter/source links and their reserved space, making chapter rows more compact while preserving horizontal gaps and cover sizes.
 
 Draconia’s chapter-list heading shows the chapter count without the outdated Years One & Two setting label or its separator. Other collections retain their setting labels.
