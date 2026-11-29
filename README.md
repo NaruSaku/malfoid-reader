@@ -161,3 +161,5 @@ On desktop viewports at least 1100px wide, opening a page comment bubble reserve
 Draconia Chapter 7, The Ferret, includes its approved cover, story pages 1–60 and back cover 61. All 62 images match the November 25 formal SHA manifest and individual approval records, including the latest pages 44–45. Original artwork X links are pending; the original story directory remains linked. Source images and production records are unchanged.
 
 Flirt Chapter 21 includes the current independent cover and complete 26-page English sequence, including the latest page 12 revision. All 27 reading images match the current production SHA records. Publication is authorized by the artist’s November 28 request; local production review records and source PNGs remain unchanged. Original artwork X links remain pending.
+
+Chapter cards in all collections omit their former original-chapter/source links. A noninteractive, visually hidden spacer preserves the previous card heights and row spacing.
