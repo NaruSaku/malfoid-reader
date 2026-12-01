@@ -165,3 +165,5 @@ Flirt Chapter 21 includes the current independent cover and complete 26-page Eng
 Chapter cards in all collections omit their former original-chapter/source links and their reserved space, making chapter rows more compact while preserving horizontal gaps and cover sizes.
 
 Draconia’s chapter-list heading shows the chapter count without the outdated Years One & Two setting label or its separator. Other collections retain their setting labels.
+
+Draconia Chapter 7.1, Bounce, includes the approved cover and all 46 numbered English pages. All 47 source images match the current formal production SHA records, including the latest approved page 31 revision. Original artwork X links remain pending. Source artwork and production records are unchanged.
