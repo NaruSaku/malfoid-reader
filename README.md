@@ -167,3 +167,5 @@ Chapter cards in all collections omit their former original-chapter/source links
 Draconia’s chapter-list heading shows the chapter count without the outdated Years One & Two setting label or its separator. Other collections retain their setting labels.
 
 Draconia Chapter 7.1, Bounce, includes the approved cover and all 46 numbered English pages. All 47 source images match the current formal production SHA records, including the latest approved page 31 revision. Original artwork X links remain pending. Source artwork and production records are unchanged.
+
+Flirt Chapter 22 includes the current three-character cover and complete 22-page English sequence, including the latest page 1, 2, 9 and 14 revisions. All 23 source images match the current production SHA records. Publication is authorized by the artist’s December 1 request; production records and source PNGs remain unchanged.

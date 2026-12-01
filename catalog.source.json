@@ -1229,6 +1229,26 @@
               "pending": true
             }
           ]
+        },
+        {
+          "id": "year4-chapter-22",
+          "number": "22",
+          "title": "Flirt",
+          "source": "漫画制作/Chapter22/英文彩色漫画",
+          "cover": "封面_英文彩色.png",
+          "lastPage": 22,
+          "filenamePattern": "第{page:02d}页_英文彩色.png",
+          "description": "",
+          "storyUrl": "https://x.com/DodgerWing/status/2108657501407433152",
+          "posts": [
+            {
+              "part": "I",
+              "firstPage": 0,
+              "lastPage": 22,
+              "url": null,
+              "pending": true
+            }
+          ]
         }
       ],
       "publicationLabel": "CHAPTERS 1, 2, 3, 4, 5, 6, 7, 9, 13, 14, 15, 16, 17, 18, 19 & 20",
