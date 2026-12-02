@@ -44,3 +44,22 @@
   .reader-support-links .reader-story-link{font-size:9px}
   .reader-support-links .support-icon{display:none}
 }
+
+/* Prominent artist links near the collection opening and at each chapter end. */
+.artist-follow{max-width:1116px;margin:24px auto 0;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid var(--line);background:#15241e}
+.artist-follow-copy p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.artist-follow-copy .artist-follow-title{font:400 23px/1.3 var(--serif);color:#f2ece0;margin-bottom:5px}
+.artist-follow-actions{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:10px}
+.artist-follow-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border:1px solid #7a7759;color:var(--gold);font-size:12px;line-height:1.5;text-align:center;white-space:nowrap}
+.artist-follow-link:hover{background:#263a2d;border-color:var(--gold)}
+.artist-follow-link-support{background:var(--gold);color:#101b17;border-color:var(--gold)}
+.artist-follow-link-support:hover{background:#e3cca3;color:#101b17}
+.support-card .artist-follow-actions{margin:0 auto;max-width:600px}
+.reader-support-footer{justify-content:center}
+.reader-light .artist-follow-link{color:#425c3f;border-color:#8c977c}
+.reader-light .artist-follow-link:hover{background:#dde3d5}
+.reader-light .artist-follow-link-support{background:#425c3f;color:#fffaf0;border-color:#425c3f}
+.reader-light .artist-follow-link-support:hover{background:#344b32}
+@media(max-width:1200px){.artist-follow{margin-left:42px;margin-right:42px}}
+@media(max-width:1000px){.artist-follow{margin-left:35px;margin-right:35px;gap:16px}.artist-follow-link{padding:11px 12px}}
+@media(max-width:700px){.artist-follow{margin:20px 22px 0;padding:20px 16px;display:block}.artist-follow-copy{text-align:center;margin-bottom:16px}.artist-follow-copy .artist-follow-title{font-size:23px}.artist-follow-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.artist-follow-link{white-space:normal;font-size:11px;padding:10px 6px;min-height:50px;gap:4px}.artist-follow-link span{flex-shrink:0}.support-card .artist-follow-actions{margin-left:-6px;margin-right:-6px}}

@@ -150,7 +150,7 @@ Draconia Chapter 6.2, Found on the Path, includes its approved cover and all 24 
 
 Flirt Chapter 7 includes its independent cover and complete 20-page English sequence, published at the artist’s November 20, 2026 request. All 21 selected images match current production hashes, including the latest page 18 redraw. It appears after Chapter 6 and before Chapter 9. Original artwork post links remain pending. All prior chapters and features are preserved.
 
-Optional artist support links point to https://ko-fi.com/wanruochenhun. Home and comic headers, collection and chapter-list support panels, and all footers provide access. Every chapter ends with the approved warm support card before chapter comments; page mode shows it on the final available page and scroll mode places it after all chapter images. Support helps cover AI art tool subscriptions. No payment forms or third-party donation scripts are embedded.
+Optional artist support links point to https://ko-fi.com/wanruochenhun. Home and comic headers, collection and chapter-list support panels, and the prominent artist buttons provide access. Every chapter ends with the approved warm support card before chapter comments; page mode shows it on the final available page and scroll mode places it after all chapter images. Support helps cover AI art tool subscriptions. No payment forms or third-party donation scripts are embedded.
 
 Short Comics: six comics (67 colour English pages) sourced from Focolate @ bilibili, with English translation and colouring by Crepuscule3307. Every short links to its original video. English display titles describe the stories; no new cover artwork was created. The original page numbering is preserved, including the source video that skips printed page 10. The three earlier collections and all of their pages remain unchanged.
 
@@ -170,4 +170,4 @@ Draconia Chapter 7.1, Bounce, includes the approved cover and all 46 numbered En
 
 Flirt Chapter 22 includes the current three-character cover and complete 22-page English sequence, including the latest page 1, 2, 9 and 14 revisions. All 23 source images match the current production SHA records. Publication is authorized by the artist’s December 1 request; production records and source PNGs remain unchanged.
 
-Instagram links to https://www.instagram.com/crepuscule3307/ appear alongside X and Ko-fi in the home, comic collection and reader footers. Social links open in a separate tab with opener protections.
+X, Instagram and Ko-fi are prominent buttons near the top of home and comic collection pages. The same three actions appear in the existing warm support card at each chapter end. Instagram points to https://www.instagram.com/crepuscule3307/. Social links open in a separate tab with opener protections.
