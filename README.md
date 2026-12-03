@@ -173,3 +173,5 @@ Flirt Chapter 22 includes the current three-character cover and complete 22-page
 X, Instagram and Ko-fi are prominent buttons near the top of home and comic collection pages. The same three actions appear in the existing warm support card at each chapter end. Instagram points to https://www.instagram.com/crepuscule3307/. Social links open in a separate tab with opener protections.
 
 Draconia Chapter 7.2, Mostly, includes the approved English cover and all 35 numbered pages. All 36 source images match their latest formal approval SHA records, including the December 2 revisions to pages 16 and 25. Original artwork X links remain pending. Source artwork, production records, and Chinese editions are unchanged.
+
+Flirt Chapter 23 includes the current English cover and all 26 numbered pages, matching the current production index. Publication is authorized by the artist’s request; source PNGs and local review records are unchanged. The top-right Support my art link has been removed from the collection, comic and reader headers.
