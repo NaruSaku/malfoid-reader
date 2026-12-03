@@ -171,3 +171,5 @@ Draconia Chapter 7.1, Bounce, includes the approved cover and all 46 numbered En
 Flirt Chapter 22 includes the current three-character cover and complete 22-page English sequence, including the latest page 1, 2, 9 and 14 revisions. All 23 source images match the current production SHA records. Publication is authorized by the artist’s December 1 request; production records and source PNGs remain unchanged.
 
 X, Instagram and Ko-fi are prominent buttons near the top of home and comic collection pages. The same three actions appear in the existing warm support card at each chapter end. Instagram points to https://www.instagram.com/crepuscule3307/. Social links open in a separate tab with opener protections.
+
+Draconia Chapter 7.2, Mostly, includes the approved English cover and all 35 numbered pages. All 36 source images match their latest formal approval SHA records, including the December 2 revisions to pages 16 and 25. Original artwork X links remain pending. Source artwork, production records, and Chinese editions are unchanged.
