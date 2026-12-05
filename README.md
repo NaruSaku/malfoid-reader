@@ -175,3 +175,5 @@ X, Instagram and Ko-fi are prominent buttons near the top of home and comic coll
 Draconia Chapter 7.2, Mostly, includes the approved English cover and all 35 numbered pages. All 36 source images match their latest formal approval SHA records, including the December 2 revisions to pages 16 and 25. Original artwork X links remain pending. Source artwork, production records, and Chinese editions are unchanged.
 
 Flirt Chapter 23 includes the current English cover and all 26 numbered pages, matching the current production index. Publication is authorized by the artist’s request; source PNGs and local review records are unchanged. The top-right Support my art link has been removed from the collection, comic and reader headers.
+
+Flirt Chapter 24 includes the current English cover and all 33 numbered pages, matching the current production index. Publication is authorized by the artist’s request; source PNGs and local review records are unchanged. Original artwork X links remain pending.
