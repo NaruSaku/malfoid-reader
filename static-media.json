@@ -157,9 +157,6 @@
       "comics/short-comics/bv1pjnb6ieja/thumbnail.webp": "819867772cd924aa8a8cd4faa8aec560d3831f65347c676d432552f680dd2ccd"
     }
   },
-  "retainPagesCopies": [
-    "short-comics"
-  ],
   "comicBaseUrls": {
     "short-comics": "https://malfoid-short-comics.yuji-4ef.workers.dev"
   }
