@@ -50,7 +50,7 @@
     const saved = library.progress(comic.id);
     if (saved) {
       const resume = document.createElement('a');
-      resume.href = library.readerUrl(comic.id, saved.chapter, saved.page);
+      resume.href = library.readerUrl(comic.id, saved.chapter, saved.page, saved.insert);
       resume.className = 'comic-continue'; resume.textContent = 'Continue reading ↗'; footer.append(resume);
     }
     article.append(footer);

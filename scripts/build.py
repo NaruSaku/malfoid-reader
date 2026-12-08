@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Manually export an explicit selection of approved English comic pages."""
 import argparse
+import hashlib
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
@@ -9,8 +10,44 @@ import re
 import sys
 
 from PIL import Image, ImageOps
+from r2_media import EXPORT, chapter_images, is_pages_chapter, public_url, settings
 
 REPO = Path(__file__).resolve().parent.parent
+
+
+def chapter_inserts(comic, item, source_root, prefix, site, quality):
+    """Prepare explicitly selected bonus artwork outside numbered-page statistics."""
+    inserts, jobs = [], []
+    numbered = set(item.get('pageNumbers', range(1, item['lastPage'] + 1)))
+    if item.get('cover'):
+        numbered.add(0)
+    ids, comment_pages = set(), set(numbered)
+    for entry in comic.get('chapterInserts', {}).get(item['id'], []):
+        identity = entry['id']
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', identity) or identity in ids:
+            raise ValueError('An insert needs a unique stable ID.')
+        after = entry['afterPage']
+        comment_page = entry['commentPage']
+        if type(after) is not int or after not in numbered:
+            raise ValueError('An insert must follow an existing numbered page.')
+        if type(comment_page) is not int or not 0 <= comment_page <= 1000 or comment_page in comment_pages:
+            raise ValueError('An insert needs a separate unused comment key.')
+        source = (source_root / entry['source']).resolve()
+        if not source.is_relative_to(source_root) or not source.is_file():
+            raise ValueError('Insert artwork must be inside the selected project.')
+        if hashlib.sha256(source.read_bytes()).hexdigest() != entry['sha256']:
+            raise ValueError('Insert artwork differs from the selected version.')
+        with Image.open(source) as image:
+            width, height = ImageOps.exif_transpose(image).size
+        relative = (prefix / f'insert-{identity}.webp').as_posix()
+        target = site / relative
+        stat = source.stat()
+        jobs.append((source, target, f'{source}:{stat.st_size}:{stat.st_mtime_ns}:{quality}:insert-v1', False))
+        inserts.append(dict(id=identity, afterPage=after, commentPage=comment_page, src=relative,
+                            label=entry['label'], width=width, height=height))
+        ids.add(identity)
+        comment_pages.add(comment_page)
+    return inserts, jobs
 
 
 def page_posts(chapter):
@@ -45,10 +82,13 @@ def main():
     args = parser.parse_args()
     library_root = args.library_root.resolve()
     config = json.loads((REPO / 'catalog.source.json').read_text())
+    pages_chapters, public_base = settings()
     cache_path = REPO / '.build-cache.json'
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
     site = REPO / 'site'
     jobs, comics, expected = [], [], set()
+    remote_chapters = []
+    insert_targets = set()
     quality = config['quality']
     if not 85 <= quality <= 100:
         raise ValueError('Use a WebP quality between 85 and 100 for readable comic text.')
@@ -59,6 +99,10 @@ def main():
             raise ValueError('A project must be inside the library root.')
         chapters = []
         for item in comic['chapters']:
+            on_pages = is_pages_chapter(pages_chapters, comic['id'], item['id'])
+            if not on_pages and not public_base:
+                raise ValueError('Set publicBaseUrl in r2-media.json before exporting a new chapter.')
+            output = site if on_pages else EXPORT
             directory = (source_root / item['source']).resolve()
             if not directory.is_relative_to(source_root) or any(
                 name in directory.parts for name in ('待确认', '历史版本', '中文版')
@@ -95,33 +139,41 @@ def main():
                     raise ValueError('A page revision must be eight lowercase hexadecimal characters.')
                 page_suffix = f'-{page_revision}' if page_revision else ''
                 relative = (prefix / (f'cover{cover_suffix}.webp' if number == 0 else f'{number:03d}{page_suffix}.webp')).as_posix()
-                target = site / relative
+                target = output / relative
                 expected.add(target)
                 stat = source.stat()
                 signature = f'{source}:{stat.st_size}:{stat.st_mtime_ns}:{quality}:v1'
                 jobs.append((source, target, signature, False))
                 pages.append({
-                    'src': relative, 'label': 'Cover' if number == 0 else f'Page {number}', 'number': number,
+                    'src': relative, 'label': item.get('pageLabels', {}).get(str(number), 'Cover' if number == 0 else f'Page {number}'), 'number': number,
+                    **({'displayNumber': item['pageDisplayNumbers'][str(number)]} if str(number) in item.get('pageDisplayNumbers', {}) else {}),
                     'originalPost': posts[number]['url'], 'postPart': posts[number]['part'],
                     **({'sourceUrl': item['storyUrl']} if comic.get('kind') == 'anthology' else {})
                 })
             thumb = (prefix / f'thumbnail{cover_suffix}.webp').as_posix()
-            target = site / thumb
+            target = output / thumb
             expected.add(target)
             stat = first_source.stat()
             jobs.append((first_source, target, f'{first_source}:{stat.st_size}:{stat.st_mtime_ns}:thumb:v1', True))
-            chapters.append({key: item[key] for key in ('id', 'number', 'title', 'description', 'storyUrl')} | {
+            inserts, insert_jobs = chapter_inserts(comic, item, source_root, prefix, output, quality)
+            jobs.extend(insert_jobs)
+            for _, target, _, _ in insert_jobs:
+                expected.add(target)
+                insert_targets.add(target)
+            chapter = {key: item[key] for key in ('id', 'number', 'title', 'description', 'storyUrl')} | {
                 'pages': pages, 'pageCount': len(pages) - bool(item.get('cover')), 'thumbnail': thumb, 'hasCover': bool(item.get('cover')),
+                **({'inserts': inserts} if inserts else {}),
                 **{key: item[key] for key in ('inProgress', 'publicationNote', 'sourceNote') if key in item}
-            })
+            }
+            chapters.append(chapter)
+            if not on_pages:
+                remote_chapters.append(chapter)
         public_comic = {key: value for key, value in comic.items()
-                        if key not in ('sourceRoot', 'assetPrefix', 'chapters')}
+                        if key not in ('sourceRoot', 'assetPrefix', 'chapters', 'chapterInserts')}
         public_comic['chapters'] = chapters
         public_comic['totalPages'] = sum(ch['pageCount'] for ch in chapters)
         public_comic['totalImages'] = sum(len(ch['pages']) for ch in chapters)
         public_comic['throughChapter'] = chapters[-1]['number']
-        public_comic['thumbnail'] = chapters[0]['thumbnail']
-        public_comic['preview'] = chapters[0]['pages'][0]['src']
         comics.append(public_comic)
 
     def convert(job):
@@ -133,7 +185,7 @@ def main():
         with Image.open(source) as original:
             original.load()
             image = ImageOps.exif_transpose(original).convert('RGB')
-            if not thumbnail and image.size != (1024, 1536):
+            if not thumbnail and target not in insert_targets and image.size != (1024, 1536):
                 if source.is_relative_to(library_root / '视频漫画_彩色英文无水印'):
                     pass  # Preserve the original screenshot page proportions.
                 elif image.width == 1024 and image.height > 1536:
@@ -158,10 +210,18 @@ def main():
             if index % 20 == 0 or index == len(jobs):
                 print(f'Prepared {index}/{len(jobs)} images', flush=True)
 
-    # Remove only stale generated derivatives, never source images.
-    for path in (site / 'comics').rglob('*.webp'):
+    # Keep previously published Pages files for readers who saved direct URLs.
+    for path in EXPORT.rglob('*.webp'):
         if path not in expected:
             path.unlink()
+    for chapter in remote_chapters:
+        for image, field in chapter_images(chapter):
+            relative = image[field]
+            image[field] = public_url(public_base, relative, (EXPORT / relative).read_bytes())
+    for comic in comics:
+        first = comic['chapters'][0]
+        comic['thumbnail'] = first['thumbnail']
+        comic['preview'] = first['pages'][0]['src']
     public = {key: config[key] for key in ('title', 'artist')}
     public['comics'] = comics
     public['totalPages'] = sum(comic['totalPages'] for comic in comics)
@@ -172,7 +232,7 @@ def main():
     (site / '.nojekyll').touch()
     cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2))
     size = sum(p.stat().st_size for p in expected)
-    print(f'{len(comics)} comics · {public["totalPages"]} comic pages · {public["totalImages"]} reading images · {size / 1048576:.1f} MiB · {changed} converted')
+    print(f'{len(comics)} comics · {public["totalPages"]} comic pages · {public["totalImages"]} reading images · {size / 1048576:.1f} MiB exported · {changed} converted')
 
 
 if __name__ == '__main__':

@@ -115,8 +115,9 @@
   if (saved) {
     const chapter = data.chapters.find(item => item.id === saved.chapter);
     const resume = $('#resume-link');
-    resume.href = library.readerUrl(data.id, saved.chapter, saved.page);
-    resume.textContent = `Continue ${entryLabel} ${chapter.number} · ${chapter.pages[saved.page].label} ↗`;
+    resume.href = library.readerUrl(data.id, saved.chapter, saved.page, saved.insert);
+    const savedLabel = chapter.inserts?.find(insert => insert.id === saved.insert)?.label || chapter.pages[saved.page].label;
+    resume.textContent = `Continue ${entryLabel} ${chapter.number} · ${savedLabel} ↗`;
     resume.hidden = false;
   }
 })();

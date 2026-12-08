@@ -728,6 +728,127 @@
               "pending": true
             }
           ]
+        },
+        {
+          "id": "chapter-8",
+          "number": "8",
+          "title": "Ask Properly",
+          "source": "漫画制作/第8章",
+          "cover": "封面_英文版.png",
+          "lastPage": 81,
+          "pageNumbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            79,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            80,
+            81,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ],
+          "pageSources": {
+            "53": "第53页A_英文版.png",
+            "79": "第53页B_英文版.png",
+            "80": "第64页舞会邀请接页_上_英文版.png",
+            "81": "第64页舞会邀请接页_下_英文版.png"
+          },
+          "pageLabels": {
+            "53": "Page 53A",
+            "79": "Page 53B",
+            "80": "Page 64 · continuation 1",
+            "81": "Page 64 · continuation 2"
+          },
+          "pageDisplayNumbers": {
+            "53": "53A",
+            "79": "53B",
+            "80": "64 · continuation 1",
+            "81": "64 · continuation 2"
+          },
+          "filenamePattern": "第{page:02d}页_英文版.png",
+          "description": "",
+          "storyUrl": "https://www.wattpad.com/story/416789252-draconia-malfoy-and-the-boy-who-said-no",
+          "posts": [
+            {
+              "part": "I",
+              "firstPage": 0,
+              "lastPage": 81,
+              "url": null,
+              "pending": true
+            }
+          ]
         }
       ],
       "id": "draconia",
@@ -773,7 +894,19 @@
           "number": "5.3",
           "status": "skipped"
         }
-      ]
+      ],
+      "chapterInserts": {
+        "chapter-8": [
+          {
+            "id": "draconia-1000-pages",
+            "afterPage": 6,
+            "commentPage": 1000,
+            "source": "网站素材/Draconia_1000页庆祝/海报_原图.png",
+            "sha256": "1b611d3d9a2be29f632e3fe433d547a5fb71bb55a1020c9933e3fa6b03895ffa",
+            "label": "1,000-page celebration"
+          }
+        ]
+      }
     },
     {
       "id": "year-4",

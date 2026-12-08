@@ -8,9 +8,21 @@
     const current = pageEdition(id, chapter);
     return Number.isInteger(page) && page >= 0 && current >= 2 && Number(edition) !== current ? page + 1 : page;
   };
-  const readerUrl = (id, chapter, page = 0) => {
+  const readerUrl = (id, chapter, page = 0, insert = null) => {
     const edition = pageEdition(id, chapter);
-    return `reader.html?comic=${encodeURIComponent(id)}&chapter=${encodeURIComponent(chapter)}&page=${page}${edition ? `&edition=${edition}` : ''}`;
+    return `reader.html?comic=${encodeURIComponent(id)}&chapter=${encodeURIComponent(chapter)}&page=${page}${edition ? `&edition=${edition}` : ''}${insert ? `&insert=${encodeURIComponent(insert)}` : ''}`;
+  };
+  const sequences = new WeakMap();
+  const readingPages = chapter => {
+    if (!sequences.has(chapter)) {
+      const inserts = chapter.inserts || [];
+      const sequence = chapter.pages.flatMap((page, sourceIndex) => [
+        { ...page, sourceIndex },
+        ...inserts.filter(insert => insert.afterPage === page.number).map(insert => ({ ...insert, sourceIndex, isInsert: true }))
+      ]);
+      sequences.set(chapter, sequence);
+    }
+    return sequences.get(chapter);
   };
   const progress = id => {
     try {
@@ -22,9 +34,10 @@
         saved.page = migratePage(id, selected.id, saved.page, saved.edition);
         const edition = pageEdition(id, selected.id);
         if (edition) saved.edition = edition;
+        if (saved.insert && !selected.inserts?.some(insert => insert.id === saved.insert && insert.afterPage === selected.pages[saved.page]?.number)) delete saved.insert;
       }
       return selected && Number.isInteger(saved.page) && saved.page >= 0 && saved.page < selected.pages.length ? saved : null;
     } catch { return null; }
   };
-  window.ReaderLibrary = { catalog, comic, projectUrl, readerUrl, progress, pageEdition, migratePage };
+  window.ReaderLibrary = { catalog, comic, projectUrl, readerUrl, progress, pageEdition, migratePage, readingPages };
 })();

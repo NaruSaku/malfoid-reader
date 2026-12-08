@@ -36,6 +36,7 @@
   const chapterSelect = $('#chapter-select');
   const pageSelect = $('#page-select');
   const chapter = () => data.chapters[chapterIndex];
+  const pages = () => library.readingPages(chapter());
   const publicationNote = document.createElement('p');
   publicationNote.className = 'chapter-status reader-chapter-status';
   publicationNote.hidden = true;
@@ -67,16 +68,22 @@
     chapterIndex = found < 0 ? 0 : found;
     let requested = Number(params.get('page') || 0);
     if (params.has('page')) requested = library.migratePage(data.id, chapter().id, requested, params.get('edition'));
-    pageIndex = Number.isInteger(requested) ? Math.max(0, Math.min(requested, chapter().pages.length - 1)) : 0;
+    const sourceIndex = Number.isInteger(requested) ? Math.max(0, Math.min(requested, chapter().pages.length - 1)) : 0;
+    const insert = params.get('insert');
+    const inserted = pages().findIndex(page => page.isInsert && page.id === insert && page.sourceIndex === sourceIndex);
+    pageIndex = inserted >= 0 ? inserted : pages().findIndex(page => !page.isInsert && page.sourceIndex === sourceIndex);
   };
   const save = () => {
     const edition = library.pageEdition(data.id, chapter().id);
-    const progress = JSON.stringify({ chapter: chapter().id, page: pageIndex, ...(edition ? { edition } : {}) });
+    const page = pages()[pageIndex];
+    const progress = JSON.stringify({ chapter: chapter().id, page: page.sourceIndex, ...(page.isInsert ? { insert: page.id } : {}), ...(edition ? { edition } : {}) });
     writeStorage(`malfoid.progress.${data.id}`, progress);
     if (data.id === 'draconia') writeStorage('malfoid.progress', progress);
     const url = new URL(location.href);
     url.searchParams.set('chapter', chapter().id);
-    url.searchParams.set('page', pageIndex);
+    url.searchParams.set('page', page.sourceIndex);
+    if (page.isInsert) url.searchParams.set('insert', page.id);
+    else url.searchParams.delete('insert');
     if (edition) url.searchParams.set('edition', String(edition));
     if (data.id !== 'draconia' || url.searchParams.has('comic')) url.searchParams.set('comic', data.id);
     history.replaceState(null, '', url);
@@ -97,16 +104,16 @@
     pageSelect.value = String(pageIndex);
     $('#page-total').textContent = anthology ? `${current.pageCount} pages` : `/ ${current.pageCount}`;
     $('#previous').disabled = chapterIndex === 0 && pageIndex === 0;
-    $('#next').disabled = chapterIndex === data.chapters.length - 1 && pageIndex === current.pages.length - 1;
-    $('#reader-end').hidden = !(chapterIndex === data.chapters.length - 1 && (mode === 'scroll' || pageIndex === current.pages.length - 1));
-    $('#reader-support').hidden = !(mode === 'scroll' || pageIndex === current.pages.length - 1);
-    window.ReaderComments?.show({ comic: data, chapter: current, visible: mode === 'scroll' || pageIndex === current.pages.length - 1 });
-    $('#page-announcement').textContent = `${entryLabel} ${current.number}, ${current.pages[pageIndex].label}`;
-    document.title = `${current.pages[pageIndex].label} · ${data.shortTitle} · ${entryLabel} ${current.number} — Malfoid Reader`;
+    $('#next').disabled = chapterIndex === data.chapters.length - 1 && pageIndex === pages().length - 1;
+    $('#reader-end').hidden = !(chapterIndex === data.chapters.length - 1 && (mode === 'scroll' || pageIndex === pages().length - 1));
+    $('#reader-support').hidden = !(mode === 'scroll' || pageIndex === pages().length - 1);
+    window.ReaderComments?.show({ comic: data, chapter: current, visible: mode === 'scroll' || pageIndex === pages().length - 1 });
+    $('#page-announcement').textContent = `${entryLabel} ${current.number}, ${pages()[pageIndex].label}`;
+    document.title = `${pages()[pageIndex].label} · ${data.shortTitle} · ${entryLabel} ${current.number} — Malfoid Reader`;
     save();
   };
   const openZoom = index => {
-    const page = chapter().pages[index];
+    const page = pages()[index];
     $('#zoom-image').src = page.src;
     $('#zoom-image').alt = `${entryLabel} ${chapter().number}, ${page.label}`;
     $('#zoom-caption').textContent = `${entryLabel} ${chapter().number} · ${page.label} · Full size`;
@@ -114,9 +121,10 @@
     document.body.classList.add('zoom-open');
   };
   const makePage = index => {
-    const page = chapter().pages[index];
+    const page = pages()[index];
     const figure = document.createElement('figure');
     figure.className = 'comic-figure';
+    if (page.isInsert) figure.classList.add('comic-insert');
     figure.dataset.page = index;
     figure.id = `comic-page-${index}`;
     const button = document.createElement('button');
@@ -124,8 +132,8 @@
     button.setAttribute('aria-label', `Enlarge ${page.label.toLowerCase()}`);
     const image = document.createElement('img');
     image.src = page.src;
-    image.width = 1024;
-    image.height = 1536;
+    image.width = page.width || 1024;
+    image.height = page.height || 1536;
     image.alt = `${entryLabel} ${chapter().number}: ${chapter().title}, ${page.label}`;
     image.loading = index === pageIndex ? 'eager' : 'lazy';
     image.decoding = 'async';
@@ -146,7 +154,7 @@
     const caption = document.createElement('figcaption');
     const label = document.createElement('span');
     const chapterLabel = `${entryLabel} ${chapter().number}`;
-    const pageLabel = page.number === 0 ? 'Cover' : `p. ${page.number}`;
+    const pageLabel = page.isInsert ? page.label : (page.number === 0 ? 'Cover' : `p. ${page.displayNumber || page.number}`);
     label.textContent = `${chapterLabel} · ${pageLabel}`;
     caption.append(label);
     if (page.originalPost || page.sourceUrl) {
@@ -163,7 +171,7 @@
     artwork.className = 'comic-page-artwork';
     artwork.append(button);
     figure.append(artwork, caption);
-    window.ReaderPageComments?.attach(figure, { comic: data, chapter: chapter(), page });
+    window.ReaderPageComments?.attach(figure, { comic: data, chapter: chapter(), page: page.isInsert ? { ...page, number: page.commentPage } : page });
     return figure;
   };
   const render = (scrollToPage = true) => {
@@ -176,7 +184,7 @@
     $('#mode-scroll').setAttribute('aria-pressed', String(mode === 'scroll'));
     document.body.classList.toggle('scroll-mode', mode === 'scroll');
     pageSelect.replaceChildren();
-    chapter().pages.forEach((page, index) => {
+    pages().forEach((page, index) => {
       const option = document.createElement('option');
       option.value = index;
       option.textContent = page.label;
@@ -187,12 +195,12 @@
       container.append(makePage(pageIndex));
       if (scrollToPage) window.scrollTo({ top: 0, behavior: 'instant' });
       // Fetch only the next page, rather than the entire chapter.
-      if (pageIndex + 1 < chapter().pages.length) {
+      if (pageIndex + 1 < pages().length) {
         const next = new Image();
-        next.src = chapter().pages[pageIndex + 1].src;
+        next.src = pages()[pageIndex + 1].src;
       }
     } else {
-      chapter().pages.forEach((_, index) => container.append(makePage(index)));
+      pages().forEach((_, index) => container.append(makePage(index)));
       if (scrollToPage) scrollToCurrentPage();
     }
     updateNavigation();
@@ -201,7 +209,7 @@
     if (targetChapter < 0 || targetChapter >= data.chapters.length) return;
     const sameChapter = targetChapter === chapterIndex;
     chapterIndex = targetChapter;
-    pageIndex = Math.max(0, Math.min(targetPage, chapter().pages.length - 1));
+    pageIndex = Math.max(0, Math.min(targetPage, pages().length - 1));
     if (mode === 'scroll' && sameChapter) {
       scrollToCurrentPage();
       updateNavigation();
@@ -209,8 +217,8 @@
   };
   const step = delta => {
     const next = pageIndex + delta;
-    if (next < 0) go(chapterIndex - 1, data.chapters[chapterIndex - 1]?.pages.length - 1);
-    else if (next >= chapter().pages.length) go(chapterIndex + 1, 0);
+    if (next < 0) go(chapterIndex - 1, data.chapters[chapterIndex - 1] ? library.readingPages(data.chapters[chapterIndex - 1]).length - 1 : 0);
+    else if (next >= pages().length) go(chapterIndex + 1, 0);
     else go(chapterIndex, next);
   };
   $('#previous').addEventListener('click', () => step(-1));

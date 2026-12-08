@@ -37,10 +37,26 @@ There is no scheduled scraping, scheduled publishing, or automatic content synch
 3. Install Pillow if needed: `python3 -m pip install -r requirements.txt`.
 4. Run `python3 scripts/build.py --library-root "/absolute/path/to/novels"`. The library root is the folder containing the separate Draconia and Year 4 projects. The default matches the current local folder layout.
 5. Run `python3 scripts/verify.py`.
-6. Review the local preview, then commit and push changed files using GitHub Desktop or Git. If uploading through GitHub's website, keep each image in the exact relative folder generated under `site/comics/`, and replace `site/catalog.js` as well.
+6. For chapters exported to R2, upload the WebPs and verify their public URLs as described below. Review the local preview, then commit and push the catalog and any other release files using GitHub Desktop or Git.
 7. If the Pages deployment uses the manual workflow, run **Publish reader** under **Actions**, then **Run workflow**. The website is published only when you explicitly run it.
 
 The exporter requires Python 3.9+ and Pillow. On this Mac, the Codex bundled Python can run the exporter without installing additional packages.
+
+### R2 for new chapters
+
+`r2-media.json` lists the chapters already on GitHub Pages as of release 88. Keep those chapter IDs in `pagesChapters` to retain their original image links. All new chapters export their WebPs into the ignored `.r2-media/` directory. The catalog uses the public image hostname and a SHA-256 of each exported WebP in its URL so revisions get separate cache entries.
+
+Set `publicBaseUrl` to the HTTPS custom hostname on the dedicated R2 bucket. Use a bucket-scoped R2 Object Read & Write token in a local AWS CLI profile. The GitHub workflow only reads public images and does not use your token.
+
+After building and verifying the local export, run the following with the actual bucket name, S3 endpoint and profile. The command writes the WebPs as exported and compares each public image with its catalog hash.
+
+```sh
+R2_BUCKET=malfoid-reader-media \
+R2_S3_ENDPOINT=https://ACCOUNT_ID.r2.cloudflarestorage.com \
+AWS_PROFILE=malfoid-reader-r2 python3 scripts/r2_media.py upload
+```
+
+Review the chapter in the local reader once its public images are available. Commit the generated catalog and run **Publish reader** after upload verification succeeds. The workflow checks all referenced R2 URLs again before uploading the Pages artifact.
 
 Flirt Chapter 1 uses original pages 1–4 followed by the latest English pages 5–9 in `中文原图对应版_第05-09页/`. These are English comic images despite the source-folder name. The old twelve-page edition is not part of the current reading sequence. Exact page overrides are recorded in `pageSources`. Flirt Chapter 9 uses the final 37-page sequence in `Year 4/漫画制作/Chapter9/英文彩色漫画/`; page 24 is the approved JPG. The stable `year-4` comic ID, asset paths, reading progress, and comment keys are retained after the rename. New chapter X artwork links are pending and omitted until verified. The original-story link remains the existing DodgerWing source link.
 
@@ -177,3 +193,7 @@ Draconia Chapter 7.2, Mostly, includes the approved English cover and all 35 num
 Flirt Chapter 23 includes the current English cover and all 26 numbered pages, matching the current production index. Publication is authorized by the artist’s request; source PNGs and local review records are unchanged. The top-right Support my art link has been removed from the collection, comic and reader headers.
 
 Flirt Chapter 24 includes the current English cover and all 33 numbered pages, matching the current production index. Publication is authorized by the artist’s request; source PNGs and local review records are unchanged. Original artwork X links remain pending.
+
+Draconia’s 1,000-page celebration insert appears in Chapter 8 after numbered page 6 (994 existing numbered pages + 6). Its exact PNG master is retained outside site/. The source catalog chapterInserts entry selects this artwork; the exporter puts it in chapter.inserts and preserves its aspect ratio. Inserts never contribute to pageCount, totalPages or totalImages. The reader displays the poster between pages 6 and 7 with its own label and stable insert URL, preserving numbered-page URLs, reading progress and comments. The celebration artwork is excluded from page and reading-image totals; the QA fixture is not published. Release details: qa/draconia-1000-milestone/publication-plan.json.
+
+Draconia Chapter 8, Ask Properly, includes the approved cover and 81 comic images: the original numbered 1–78 sequence with page 53 replaced by 53A/53B, and the two approved continuation pages between 64 and 65. Each image matches its current formal audit SHA; source PNGs and production-review records are unchanged. The 1,000-page celebration poster follows page 6 as a separate uncounted insert. Original artwork X links remain pending.
