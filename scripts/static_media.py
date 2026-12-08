@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Route verified comic images to Workers Static Assets for a Pages deployment."""
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
@@ -33,6 +34,10 @@ def verify_remote(item):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--exclude-list', type=Path,
+                        help='Write paths to omit from the Pages artifact after verifying their remote copies.')
+    args = parser.parse_args()
     config = json.loads((ROOT / 'static-media.json').read_text(encoding='utf-8'))
     origin = config['publicBaseUrl']
     if not re.fullmatch(r'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev', origin):
@@ -41,6 +46,7 @@ def main():
     current = catalog_path.read_text(encoding='utf-8')
     catalog = json.loads(current.removeprefix(CATALOGUE_HEADER).strip().removesuffix(';'))
     verified = {}
+    routed = set()
     for comic in catalog['comics']:
         migrated = config['comics'].get(comic['id'], {})
         for item, field in image_fields(comic):
@@ -56,8 +62,11 @@ def main():
             url = f'{origin}/{digest}/{relative}'
             item[field] = url
             verified[url] = digest
+            routed.add(relative)
 
     if not verified:
+        if args.exclude_list:
+            args.exclude_list.write_text('', encoding='utf-8')
         print('No matching comic images to route to Workers Static Assets.')
         return
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -77,6 +86,12 @@ def main():
     catalog_path.write_text(result, encoding='utf-8')
     for path, updated in html.items():
         path.write_text(updated, encoding='utf-8')
+    if args.exclude_list:
+        still_referenced = {item[field] for comic in catalog['comics'] for item, field in image_fields(comic)}
+        omitted = sorted(routed - still_referenced)
+        size = sum((SITE / path).stat().st_size for path in omitted)
+        args.exclude_list.write_text(''.join(f'/{path}\n' for path in omitted), encoding='utf-8')
+        print(f'Exclude {len(omitted)} verified images ({size:,} bytes) from the Pages artifact.')
     print(f'Verified {len(verified)} public static images and updated the Pages catalogue.')
 
 

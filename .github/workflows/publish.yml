@@ -24,11 +24,13 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Verify and route migrated comic images
-        run: python3 scripts/static_media.py
+        run: python3 scripts/static_media.py --exclude-list "$RUNNER_TEMP/pages-image-excludes.txt"
+      - name: Stage the Pages artifact
+        run: rsync -a --exclude-from="$RUNNER_TEMP/pages-image-excludes.txt" site/ "$RUNNER_TEMP/pages-site/"
       - name: Upload the static reader
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: ${{ runner.temp }}/pages-site
       - name: Wait for the uploaded artifact to become available
         run: sleep 30
       - name: Publish the reader
