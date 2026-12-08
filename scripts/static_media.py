@@ -39,9 +39,7 @@ def main():
                         help='Write paths to omit from the Pages artifact after verifying their remote copies.')
     args = parser.parse_args()
     config = json.loads((ROOT / 'static-media.json').read_text(encoding='utf-8'))
-    origin = config['publicBaseUrl']
-    if not re.fullmatch(r'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev', origin):
-        raise ValueError('Expected a Workers Static Assets hostname without a path.')
+    origins = config.get('comicBaseUrls', {})
     catalog_path = SITE / 'catalog.js'
     current = catalog_path.read_text(encoding='utf-8')
     catalog = json.loads(current.removeprefix(CATALOGUE_HEADER).strip().removesuffix(';'))
@@ -49,6 +47,11 @@ def main():
     routed = set()
     for comic in catalog['comics']:
         migrated = config['comics'].get(comic['id'], {})
+        if not migrated:
+            continue
+        origin = origins.get(comic['id'], config['publicBaseUrl'])
+        if not re.fullmatch(r'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev', origin):
+            raise ValueError(f'Expected a Workers Static Assets hostname for {comic["id"]}.')
         for item, field in image_fields(comic):
             relative = item[field]
             if relative not in migrated:
@@ -88,7 +91,12 @@ def main():
         path.write_text(updated, encoding='utf-8')
     if args.exclude_list:
         still_referenced = {item[field] for comic in catalog['comics'] for item, field in image_fields(comic)}
-        omitted = sorted(routed - still_referenced)
+        retained_during_cutover = {
+            path
+            for comic_id in config.get('retainPagesCopies', [])
+            for path in config['comics'][comic_id]
+        }
+        omitted = sorted(routed - still_referenced - retained_during_cutover)
         size = sum((SITE / path).stat().st_size for path in omitted)
         args.exclude_list.write_text(''.join(f'/{path}\n' for path in omitted), encoding='utf-8')
         print(f'Exclude {len(omitted)} verified images ({size:,} bytes) from the Pages artifact.')
