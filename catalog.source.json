@@ -1047,6 +1047,14 @@
         {
           "number": "5.3",
           "status": "skipped"
+        },
+        {
+          "number": "7.2b",
+          "status": "skipped"
+        },
+        {
+          "number": "8.1",
+          "status": "skipped"
         }
       ],
       "chapterInserts": {
