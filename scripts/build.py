@@ -39,7 +39,11 @@ def chapter_inserts(comic, item, source_root, prefix, site, quality):
             raise ValueError('Insert artwork differs from the selected version.')
         with Image.open(source) as image:
             width, height = ImageOps.exif_transpose(image).size
-        relative = (prefix / f'insert-{identity}.webp').as_posix()
+        revision = entry.get('revision', '')
+        if revision and not re.fullmatch(r'[0-9a-f]{8}', revision):
+            raise ValueError('An insert revision must be eight lowercase hexadecimal characters.')
+        suffix = f'-{revision}' if revision else ''
+        relative = (prefix / f'insert-{identity}{suffix}.webp').as_posix()
         target = site / relative
         stat = source.stat()
         jobs.append((source, target, f'{source}:{stat.st_size}:{stat.st_mtime_ns}:{quality}:insert-v1', False))

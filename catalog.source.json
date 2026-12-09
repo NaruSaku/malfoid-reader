@@ -1064,8 +1064,9 @@
             "afterPage": 6,
             "commentPage": 1000,
             "source": "网站素材/Draconia_1000页庆祝/海报_原图.png",
-            "sha256": "1b611d3d9a2be29f632e3fe433d547a5fb71bb55a1020c9933e3fa6b03895ffa",
-            "label": "1,000-page celebration"
+            "sha256": "46f1b0e6945142085ec7378a6241043b10584cbb4a4a4062cb4342c43dea9104",
+            "label": "1,000-page celebration",
+            "revision": "46f1b0e6"
           }
         ]
       }
