@@ -23,8 +23,22 @@
     }
   };
   let sessionVisitor;
+  const commentIcon = () => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const icon = document.createElementNS(ns, 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.setAttribute('focusable', 'false');
+    const outline = document.createElementNS(ns, 'path');
+    outline.setAttribute('d', 'M21 14a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z');
+    const dots = document.createElementNS(ns, 'path');
+    dots.setAttribute('d', 'M8 10h.01M12 10h.01M16 10h.01');
+    icon.append(outline, dots);
+    return icon;
+  };
   const updateCount = (state, count) => {
-    state.total.textContent = count ? count.toLocaleString('en') : '+';
+    state.total.replaceChildren(count ? document.createTextNode(count.toLocaleString('en')) : commentIcon());
+    state.total.classList.toggle('is-empty', count === 0);
     state.trigger.classList.toggle('has-comments', count > 0);
     const label = `Comments for ${state.label.toLowerCase()} · ${count} ${count === 1 ? 'comment' : 'comments'}`;
     state.trigger.setAttribute('aria-label', label);
@@ -172,7 +186,8 @@
         trigger.setAttribute('aria-controls', details.id);
         trigger.setAttribute('aria-label', `Comments for ${page.label.toLowerCase()}`);
         trigger.title = 'Open comments for this page';
-        const total = el('span', 'page-comments-total', '+'); total.setAttribute('aria-hidden', 'true');
+        const total = el('span', 'page-comments-total is-empty'); total.setAttribute('aria-hidden', 'true');
+        total.append(commentIcon());
         trigger.append(total);
         state = { target, comicId: comic.id, comicName: comic.shortTitle, chapterId: chapter.id, chapterNumber: chapter.number, entryLabel: comic.kind === 'anthology' ? 'Short comic' : 'Chapter',
           page: page.number, label: page.label, details, trigger, total, ids: new Set(), loaded: false, loading: false, posting: false };

@@ -2,6 +2,10 @@
 .page-comments-bubble{position:absolute;right:-54px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#fff;cursor:pointer;font:600 13px/1 var(--sans);z-index:1;--bubble:#7c847f}
 .page-comments-total{position:relative;display:flex;align-items:center;justify-content:center;min-width:31px;height:25px;padding:0 6px;border-radius:5px;background:var(--bubble);white-space:nowrap}
 .page-comments-total:after{content:"";position:absolute;left:7px;bottom:-7px;border-top:9px solid var(--bubble);border-right:8px solid transparent}
+.page-comments-total.is-empty{width:32px;height:32px;min-width:32px;padding:0;background:transparent;color:var(--bubble)}
+.page-comments-total.is-empty:after{display:none}
+.page-comments-total svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.page-comments-total svg path:last-child{stroke-width:2.6}
 .page-comments-bubble.has-comments{--bubble:#68756b}
 .page-comments-bubble:hover,.page-comments-bubble[aria-expanded=true]{--bubble:#506653}
 .page-comments-bubble:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:5px}
