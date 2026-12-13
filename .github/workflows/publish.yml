@@ -2,6 +2,9 @@ name: Publish reader
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish.yml']
 
 permissions:
   contents: read
@@ -14,6 +17,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Deploy Draconia Chapter 9 with one-time publish trigger'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
