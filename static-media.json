@@ -785,8 +785,5 @@
   "comicBaseUrls": {
     "short-comics": "https://malfoid-short-comics.yuji-4ef.workers.dev",
     "year-4": "https://malfoid-flirt.yuji-4ef.workers.dev"
-  },
-  "retainPagesCopies": [
-    "year-4"
-  ]
+  }
 }
