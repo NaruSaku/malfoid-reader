@@ -6,7 +6,9 @@
   const pageEdition = (id, chapter) => comic(id)?.chapterPageNumberingVersions?.[chapter] ?? comic(id)?.pageNumberingVersion;
   const migratePage = (id, chapter, page, edition) => {
     const current = pageEdition(id, chapter);
-    return Number.isInteger(page) && page >= 0 && current >= 2 && Number(edition) !== current ? page + 1 : page;
+    if (!Number.isInteger(page) || page < 0 || !(current >= 2) || Number(edition) === current) return page;
+    const entry = comic(id)?.chapters.find(item => item.id === chapter);
+    return page > (entry?.pageInsertionAfter ?? -1) ? page + 1 : page;
   };
   const readerUrl = (id, chapter, page = 0, insert = null) => {
     const edition = pageEdition(id, chapter);

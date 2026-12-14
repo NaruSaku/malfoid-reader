@@ -142,8 +142,14 @@ def main():
                 if page_revision and not re.fullmatch(r'[0-9a-f]{8}', page_revision):
                     raise ValueError('A page revision must be eight lowercase hexadecimal characters.')
                 page_suffix = f'-{page_revision}' if page_revision else ''
-                relative = (prefix / (f'cover{cover_suffix}.webp' if number == 0 else f'{number:03d}{page_suffix}.webp')).as_posix()
+                asset_name = item.get('pageAssetNames', {}).get(str(number))
+                if asset_name is not None and not re.fullmatch(r'[0-9]{3}(?:-[0-9a-f]{8})?\.webp', asset_name):
+                    raise ValueError(f'Invalid page asset name: {asset_name}')
+                default_name = f'cover{cover_suffix}.webp' if number == 0 else f'{number:03d}{page_suffix}.webp'
+                relative = (prefix / (asset_name or default_name)).as_posix()
                 target = output / relative
+                if target in expected:
+                    raise ValueError(f'Duplicate page asset path: {relative}')
                 expected.add(target)
                 stat = source.stat()
                 signature = f'{source}:{stat.st_size}:{stat.st_mtime_ns}:{quality}:v1'
@@ -151,6 +157,7 @@ def main():
                 pages.append({
                     'src': relative, 'label': item.get('pageLabels', {}).get(str(number), 'Cover' if number == 0 else f'Page {number}'), 'number': number,
                     **({'displayNumber': item['pageDisplayNumbers'][str(number)]} if str(number) in item.get('pageDisplayNumbers', {}) else {}),
+                    **({'commentNumber': item['pageCommentNumbers'][str(number)]} if str(number) in item.get('pageCommentNumbers', {}) else {}),
                     'originalPost': posts[number]['url'], 'postPart': posts[number]['part'],
                     **({'sourceUrl': item['storyUrl']} if comic.get('kind') == 'anthology' else {})
                 })
@@ -167,7 +174,7 @@ def main():
             chapter = {key: item[key] for key in ('id', 'number', 'title', 'description', 'storyUrl')} | {
                 'pages': pages, 'pageCount': len(pages) - bool(item.get('cover')), 'thumbnail': thumb, 'hasCover': bool(item.get('cover')),
                 **({'inserts': inserts} if inserts else {}),
-                **{key: item[key] for key in ('inProgress', 'publicationNote', 'sourceNote') if key in item}
+                **{key: item[key] for key in ('inProgress', 'publicationNote', 'sourceNote', 'pageInsertionAfter') if key in item}
             }
             chapters.append(chapter)
             if not on_pages:

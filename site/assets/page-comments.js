@@ -175,7 +175,8 @@
   window.ReaderPageComments = {
     attach(figure, { comic, chapter, page }) {
       const target = `${comic.id}:${chapter.id}`;
-      const panelKey = `${target}:${page.number}`;
+      const commentNumber = page.commentNumber ?? page.number;
+      const panelKey = `${target}:${commentNumber}`;
       let state = panels.get(panelKey);
       if (!state) {
         const details = el('section', 'page-comments');
@@ -190,7 +191,7 @@
         total.append(commentIcon());
         trigger.append(total);
         state = { target, comicId: comic.id, comicName: comic.shortTitle, chapterId: chapter.id, chapterNumber: chapter.number, entryLabel: comic.kind === 'anthology' ? 'Short comic' : 'Chapter',
-          page: page.number, label: page.label, details, trigger, total, ids: new Set(), loaded: false, loading: false, posting: false };
+          page: commentNumber, label: page.label, details, trigger, total, ids: new Set(), loaded: false, loading: false, posting: false };
         trigger.addEventListener('click', () => {
           details.hidden = !details.hidden;
           trigger.setAttribute('aria-expanded', String(!details.hidden));
