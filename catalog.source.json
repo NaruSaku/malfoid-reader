@@ -1227,6 +1227,26 @@
               "pending": true
             }
           ]
+        },
+        {
+          "id": "chapter-10-1",
+          "number": "10.1",
+          "title": "The Thing He'd Miss",
+          "source": "漫画制作/第10.1章",
+          "cover": "封面_英文版.png",
+          "lastPage": 28,
+          "filenamePattern": "第{page:02d}页_英文版.png",
+          "description": "",
+          "storyUrl": "https://www.wattpad.com/story/416789252-draconia-malfoy-and-the-boy-who-said-no",
+          "posts": [
+            {
+              "part": "I",
+              "firstPage": 0,
+              "lastPage": 28,
+              "url": null,
+              "pending": true
+            }
+          ]
         }
       ],
       "id": "draconia",
@@ -1932,6 +1952,26 @@
               "part": "I",
               "firstPage": 0,
               "lastPage": 29,
+              "url": null,
+              "pending": true
+            }
+          ]
+        },
+        {
+          "id": "year4-chapter-30",
+          "number": "30",
+          "title": "Flirt",
+          "source": "漫画制作/Chapter30/英文彩色漫画",
+          "cover": "封面_英文彩色.png",
+          "lastPage": 20,
+          "filenamePattern": "第{page:02d}页_英文彩色.png",
+          "description": "",
+          "storyUrl": "https://x.com/DodgerWing/status/2108657501407433152",
+          "posts": [
+            {
+              "part": "I",
+              "firstPage": 0,
+              "lastPage": 20,
               "url": null,
               "pending": true
             }
