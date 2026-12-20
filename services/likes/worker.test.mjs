@@ -78,3 +78,12 @@ test('all six short comics accept independent votes and unknown short comic IDs 
   assert.equal((await send(env, 'GET', { target: 'short-comics:bv1unknown00' })).response.status, 400);
   env.sql.close();
 });
+
+test('Chapter 10.1b votes are independent of Chapter 10.1', async () => {
+  const env = database(), key = 'draconia:chapter-10-1b';
+  assert.equal((await send(env, 'POST', { target: key, visitor: a, liked: true })).body.count, 1);
+  assert.equal((await send(env, 'GET', { target: 'draconia:chapter-10-1' })).body.count, 0);
+  assert.equal((await send(env, 'GET', { target: key })).body.count, 1);
+  for (const bad of ['draconia:chapter-10-1bb', 'draconia:chapter-10-1b/extra']) assert.equal((await send(env, 'GET', { target: bad })).response.status, 400);
+  env.sql.close();
+});

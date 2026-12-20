@@ -88,3 +88,13 @@ test('short comic comments use separate story keys and preserve printed page num
   assert.equal((await send(env, 'GET', { target: 'short-comics:bv1unknown00', page: 1 })).response.status, 400);
   env.sql.close();
 });
+
+test('Chapter 10.1b page comments remain separate from Chapter 10.1', async () => {
+  const env = database(), key = 'draconia:chapter-10-1b';
+  assert.equal((await send(env, 'POST', input({ target: key, page: 16 }))).response.status, 201);
+  assert.equal((await send(env, 'GET', { target: key, page: 16 })).body.total, 1);
+  assert.equal((await send(env, 'GET', { target: key, page: 0 })).body.total, 0);
+  assert.equal((await send(env, 'GET', { target: 'draconia:chapter-10-1', page: 16 })).body.total, 0);
+  assert.equal((await send(env, 'GET', { target: 'draconia:chapter-10-1bb', page: 16 })).response.status, 400);
+  env.sql.close();
+});
