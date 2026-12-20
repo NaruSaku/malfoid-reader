@@ -2044,8 +2044,8 @@
       "complete": false,
       "description": "Harry, Dracena, and their daughter Lily take a family holiday across the Atlantic. What could possibly go wrong?",
       "heroDescription": "A flight across the Atlantic. An American road trip. A family holiday to remember.",
-      "publicationLabel": "CHAPTERS 1 & 2",
-      "publicationNote": "Chapters 1 and 2 are available in full.",
+      "publicationLabel": "CHAPTERS 1–3",
+      "publicationNote": "Chapters 1–3 are available in full.",
       "headingLines": [
         {
           "text": "Harry Potter"
@@ -2096,6 +2096,27 @@
               "part": "I",
               "firstPage": 0,
               "lastPage": 42,
+              "url": null,
+              "pending": true
+            }
+          ]
+        },
+        {
+          "id": "american-vacation-chapter-3",
+          "number": "3",
+          "title": "Chapter Three",
+          "source": "漫画制作/待确认/第三章",
+          "cover": "封面_英文版.png",
+          "lastPage": 55,
+          "filenamePattern": "第{page:02d}页_英文版.png",
+          "inProgress": false,
+          "description": "",
+          "storyUrl": "https://x.com/ShamashAran/status/2110889440096690327",
+          "posts": [
+            {
+              "part": "I",
+              "firstPage": 0,
+              "lastPage": 55,
               "url": null,
               "pending": true
             }
