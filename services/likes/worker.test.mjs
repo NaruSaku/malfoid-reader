@@ -87,3 +87,11 @@ test('Chapter 10.1b votes are independent of Chapter 10.1', async () => {
   for (const bad of ['draconia:chapter-10-1bb', 'draconia:chapter-10-1b/extra']) assert.equal((await send(env, 'GET', { target: bad })).response.status, 400);
   env.sql.close();
 });
+
+test('Chapter 10.1c votes are independent of the other 10.1 chapters', async () => {
+  const env = database(), key = 'draconia:chapter-10-1c';
+  assert.equal((await send(env, 'POST', { target: key, visitor: a, liked: true })).body.count, 1);
+  for (const other of ['draconia:chapter-10-1','draconia:chapter-10-1b']) assert.equal((await send(env, 'GET', { target: other })).body.count, 0);
+  for (const bad of ['draconia:chapter-10-1cc','draconia:chapter-10-1c/extra']) assert.equal((await send(env, 'GET', { target: bad })).response.status, 400);
+  env.sql.close();
+});

@@ -98,3 +98,12 @@ test('Chapter 10.1b page comments remain separate from Chapter 10.1', async () =
   assert.equal((await send(env, 'GET', { target: 'draconia:chapter-10-1bb', page: 16 })).response.status, 400);
   env.sql.close();
 });
+
+test('Chapter 10.1c comments retain independent chapter and page keys', async () => {
+  const env = database(), key = 'draconia:chapter-10-1c';
+  assert.equal((await send(env, 'POST', input({ target: key, page: 31 }))).response.status, 201);
+  assert.equal((await send(env, 'GET', { target: key, page: 31 })).body.total, 1);
+  for (const other of [{target:key,page:0},{target:key,page:30},{target:'draconia:chapter-10-1b',page:31}]) assert.equal((await send(env,'GET',other)).body.total,0);
+  assert.equal((await send(env, 'GET', { target:'draconia:chapter-10-1cc', page:31 })).response.status,400);
+  env.sql.close();
+});
