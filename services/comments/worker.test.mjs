@@ -107,3 +107,17 @@ test('Chapter 10.1c comments retain independent chapter and page keys', async ()
   assert.equal((await send(env, 'GET', { target:'draconia:chapter-10-1cc', page:31 })).response.status,400);
   env.sql.close();
 });
+
+test('Chapter 10.1d and Flirt 33 comments stay on their own chapter and page', async () => {
+  const env = database();
+  for (const [target,page] of [['draconia:chapter-10-1d',24],['year-4:year4-chapter-33',19]]) {
+    assert.equal((await send(env,'POST',input({target,page}))).response.status,201);
+    assert.equal((await send(env,'GET',{target,page})).body.total,1);
+    assert.equal((await send(env,'GET',{target,page:0})).body.total,0);
+    assert.equal((await send(env,'GET',{target,page:page-1})).body.total,0);
+  }
+  assert.equal((await send(env,'GET',{target:'draconia:chapter-10-1c',page:24})).body.total,0);
+  assert.equal((await send(env,'GET',{target:'year-4:year4-chapter-32',page:19})).body.total,0);
+  assert.equal((await send(env,'GET',{target:'draconia:chapter-10-1dd',page:24})).response.status,400);
+  env.sql.close();
+});

@@ -95,3 +95,18 @@ test('Chapter 10.1c votes are independent of the other 10.1 chapters', async () 
   for (const bad of ['draconia:chapter-10-1cc','draconia:chapter-10-1c/extra']) assert.equal((await send(env, 'GET', { target: bad })).response.status, 400);
   env.sql.close();
 });
+
+test('Chapter 10.1d and Flirt 33 retain independent vote counts', async () => {
+  const env = database();
+  for (const key of ['draconia:chapter-10-1d','year-4:year4-chapter-33']) {
+    assert.equal((await send(env, 'POST', { target:key, visitor:a, liked:true })).body.count, 1);
+    assert.equal((await send(env, 'GET', { target:key })).body.count, 1);
+  }
+  for (const key of ['draconia:chapter-10-1','draconia:chapter-10-1b','draconia:chapter-10-1c','year-4:year4-chapter-32']) {
+    assert.equal((await send(env, 'GET', { target:key })).body.count, 0);
+  }
+  for (const target of ['draconia:chapter-10-1dd','draconia:chapter-10-1d/extra']) {
+    assert.equal((await send(env, 'GET', { target })).response.status, 400);
+  }
+  env.sql.close();
+});

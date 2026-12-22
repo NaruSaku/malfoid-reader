@@ -1287,6 +1287,26 @@
               "pending": true
             }
           ]
+        },
+        {
+          "id": "chapter-10-1d",
+          "number": "10.1d",
+          "title": "Plain Brown Paper",
+          "source": "漫画制作/第10.1d章",
+          "cover": "封面_英文版.png",
+          "lastPage": 24,
+          "filenamePattern": "第{page:02d}页_英文版.png",
+          "description": "",
+          "storyUrl": "https://www.wattpad.com/story/416789252-draconia-malfoy-and-the-boy-who-said-no",
+          "posts": [
+            {
+              "part": "I",
+              "firstPage": 0,
+              "lastPage": 24,
+              "url": null,
+              "pending": true
+            }
+          ]
         }
       ],
       "id": "draconia",
@@ -2061,6 +2081,26 @@
             "19": "第19页_英文彩色.png",
             "20": "第20页_英文彩色.png"
           }
+        },
+        {
+          "id": "year4-chapter-33",
+          "number": "33",
+          "title": "Flirt",
+          "source": "漫画制作/Chapter33/英文彩色漫画",
+          "cover": "封面_英文彩色_待确认.png",
+          "lastPage": 19,
+          "filenamePattern": "第{page:02d}页_英文彩色_待确认.png",
+          "description": "",
+          "storyUrl": "https://x.com/DodgerWing/status/2108657501407433152",
+          "posts": [
+            {
+              "part": "I",
+              "firstPage": 0,
+              "lastPage": 19,
+              "url": null,
+              "pending": true
+            }
+          ]
         }
       ],
       "publicationLabel": "CHAPTERS 1, 2, 3, 4, 5, 6, 7, 9, 13, 14, 15, 16, 17, 18, 19 & 20",
