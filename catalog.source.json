@@ -1307,6 +1307,26 @@
               "pending": true
             }
           ]
+        },
+        {
+          "id": "chapter-10-1e",
+          "number": "10.1e",
+          "title": "Something That Fights Back",
+          "source": "漫画制作/第10.1e章",
+          "cover": "封面_英文版.png",
+          "lastPage": 37,
+          "filenamePattern": "第{page:02d}页_英文版.png",
+          "description": "",
+          "storyUrl": "https://www.wattpad.com/story/416789252-draconia-malfoy-and-the-boy-who-said-no",
+          "posts": [
+            {
+              "part": "I",
+              "firstPage": 0,
+              "lastPage": 37,
+              "url": null,
+              "pending": true
+            }
+          ]
         }
       ],
       "id": "draconia",

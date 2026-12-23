@@ -121,3 +121,12 @@ test('Chapter 10.1d and Flirt 33 comments stay on their own chapter and page', a
   assert.equal((await send(env,'GET',{target:'draconia:chapter-10-1dd',page:24})).response.status,400);
   env.sql.close();
 });
+
+test('Chapter 10.1e comments stay on their own chapter and page', async () => {
+  const env=database(),target='draconia:chapter-10-1e';
+  assert.equal((await send(env,'POST',input({target,page:37}))).response.status,201);
+  assert.equal((await send(env,'GET',{target,page:37})).body.total,1);
+  for(const other of [{target,page:0},{target,page:36},{target:'draconia:chapter-10-1d',page:37}]) assert.equal((await send(env,'GET',other)).body.total,0);
+  assert.equal((await send(env,'GET',{target:'draconia:chapter-10-1ee',page:37})).response.status,400);
+  env.sql.close();
+});

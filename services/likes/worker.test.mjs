@@ -110,3 +110,14 @@ test('Chapter 10.1d and Flirt 33 retain independent vote counts', async () => {
   }
   env.sql.close();
 });
+
+test('Chapter 10.1e votes remain separate from other lettered chapters', async () => {
+  const env=database(), target='draconia:chapter-10-1e';
+  assert.equal((await send(env,'POST',{target,visitor:a,liked:true})).body.count,1);
+  assert.equal((await send(env,'GET',{target})).body.count,1);
+  for(const other of ['draconia:chapter-10-1','draconia:chapter-10-1b','draconia:chapter-10-1c','draconia:chapter-10-1d']) {
+    assert.equal((await send(env,'GET',{target:other})).body.count,0);
+  }
+  for(const bad of ['draconia:chapter-10-1ee','draconia:chapter-10-1e/extra']) assert.equal((await send(env,'GET',{target:bad})).response.status,400);
+  env.sql.close();
+});
