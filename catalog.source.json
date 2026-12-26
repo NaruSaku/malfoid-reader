@@ -2206,6 +2206,26 @@
             "32": "第32页_英文彩色.png",
             "33": "第33页_英文彩色.png"
           }
+        },
+        {
+          "id": "year4-chapter-36",
+          "number": "36",
+          "title": "Flirt",
+          "source": "漫画制作/Chapter36/英文彩色漫画",
+          "cover": "封面_英文彩色_待确认.png",
+          "lastPage": 30,
+          "filenamePattern": "第{page:02d}页_英文彩色_待确认.png",
+          "description": "",
+          "storyUrl": "https://x.com/DodgerWing/status/2108657501407433152",
+          "posts": [
+            {
+              "part": "I",
+              "firstPage": 0,
+              "lastPage": 30,
+              "url": null,
+              "pending": true
+            }
+          ]
         }
       ],
       "publicationLabel": "CHAPTERS 1, 2, 3, 4, 5, 6, 7, 9, 13, 14, 15, 16, 17, 18, 19 & 20",
