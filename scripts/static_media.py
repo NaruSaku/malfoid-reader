@@ -96,7 +96,6 @@ def main():
             for comic_id in config.get('retainPagesCopies', [])
             for path in config['comics'][comic_id]
         }
-        retained_during_cutover.update(config.get('retainPagesPaths', []))
         omitted = sorted(routed - still_referenced - retained_during_cutover)
         size = sum((SITE / path).stat().st_size for path in omitted)
         args.exclude_list.write_text(''.join(f'/{path}\n' for path in omitted), encoding='utf-8')
