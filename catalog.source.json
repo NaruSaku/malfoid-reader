@@ -2309,6 +2309,26 @@
               "pending": true
             }
           ]
+        },
+        {
+          "id": "year4-chapter-40",
+          "number": "40",
+          "title": "Flirt",
+          "source": "漫画制作/Chapter40/英文彩色漫画",
+          "cover": "封面_英文彩色_待确认.png",
+          "lastPage": 31,
+          "filenamePattern": "第{page:02d}页_英文彩色.png",
+          "description": "",
+          "storyUrl": "https://x.com/DodgerWing/status/2108657501407433152",
+          "posts": [
+            {
+              "part": "I",
+              "firstPage": 0,
+              "lastPage": 31,
+              "url": null,
+              "pending": true
+            }
+          ]
         }
       ],
       "publicationLabel": "CHAPTERS 1, 2, 3, 4, 5, 6, 7, 9, 13, 14, 15, 16, 17, 18, 19 & 20",
@@ -2316,6 +2336,19 @@
       "pageNumberingVersion": 2,
       "chapterPageNumberingVersions": {
         "year4-chapter-2": 3
+      },
+      "chapterInserts": {
+        "year4-chapter-40": [
+          {
+            "id": "flirt-1000-pages",
+            "afterPage": 9,
+            "commentPage": 1000,
+            "source": "网站素材/Flirt_1000页庆祝/海报_原图.png",
+            "sha256": "1be25c8a8de8c8cb0a354abe7cbc044722dc834e4a151098c1d45d86814a92f8",
+            "label": "1,000-page celebration",
+            "revision": "1be25c8a"
+          }
+        ]
       }
     },
     {
