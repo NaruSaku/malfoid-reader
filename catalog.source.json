@@ -1329,26 +1329,6 @@
           ]
         },
         {
-          "id": "chapter-10-1f",
-          "number": "10.1f",
-          "title": "Fair Play",
-          "source": "漫画制作/第10.1f章",
-          "cover": "封面_英文版.png",
-          "lastPage": 122,
-          "filenamePattern": "第{page:02d}页_英文版.png",
-          "description": "",
-          "storyUrl": "https://www.wattpad.com/story/416789252-draconia-malfoy-and-the-boy-who-said-no",
-          "posts": [
-            {
-              "part": "I",
-              "firstPage": 0,
-              "lastPage": 122,
-              "url": null,
-              "pending": true
-            }
-          ]
-        },
-        {
           "id": "chapter-10-2",
           "number": "10.2",
           "title": "The Toast",
@@ -1383,6 +1363,26 @@
               "part": "I",
               "firstPage": 0,
               "lastPage": 32,
+              "url": null,
+              "pending": true
+            }
+          ]
+        },
+        {
+          "id": "chapter-10-1f",
+          "number": "10.1f",
+          "title": "Fair Play",
+          "source": "漫画制作/第10.1f章",
+          "cover": "封面_英文版.png",
+          "lastPage": 122,
+          "filenamePattern": "第{page:02d}页_英文版.png",
+          "description": "",
+          "storyUrl": "https://www.wattpad.com/story/416789252-draconia-malfoy-and-the-boy-who-said-no",
+          "posts": [
+            {
+              "part": "I",
+              "firstPage": 0,
+              "lastPage": 122,
               "url": null,
               "pending": true
             }
